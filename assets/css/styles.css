@@ -1,0 +1,1750 @@
+/* ==========================================================================
+   Ingé'Flip — Charte Graphique Officielle des Diapositives (PPTX 2026/2027)
+   Couleurs exactes : #141414, #000000, #272727, #7C0E1B, #D1202F, #B8985A, #FFFFFF
+   ========================================================================== */
+
+:root {
+  --bg-main: #141414;
+  --bg-black: #000000;
+  --bg-panel: #272727;
+  --bg-bordeaux: #7C0E1B;
+  --bg-bordeaux-deep: #38050B;
+  --red: #D1202F;
+  --red-light: #E85A66;
+  --gold: #B8985A;
+  --gold-bright: #D6BA82;
+  --white: #FFFFFF;
+  --off-white: #EDEDED;
+  --muted: #B3B3B3;
+  --border-subtle: rgba(255, 255, 255, 0.22);
+  --border-gold: rgba(184, 152, 90, 0.72);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --font-title: 'Bookman Old Style', 'Libre Baskerville', Georgia, serif;
+  --font-body: 'Calibri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.75rem;
+  z-index: 200;
+  background: var(--gold);
+  color: var(--bg-black);
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+.container {
+  width: min(1220px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+}
+
+.surface-carbon {
+  background-color: var(--bg-main);
+  position: relative;
+}
+
+.surface-bordeaux {
+  background-color: var(--bg-bordeaux);
+  position: relative;
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Header & Navigation (Style Diapos #141414 + #B8985A + #D1202F)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(20, 20, 20, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 78px;
+}
+
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand-ecam {
+  height: 46px;
+  width: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.brand-ingeflip {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--white);
+  background: var(--bg-panel);
+}
+
+.nav-link.is-active {
+  color: var(--white);
+  background: var(--bg-bordeaux);
+  border-color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--gold);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--gold);
+  background: #101010;
+  padding: 1rem;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mobile-drawer-links .nav-link {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 960px) {
+  .main-nav,
+  .header-actions .btn-sponsor-desktop {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Buttons (Style pastilles & étiquettes des Diapos)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 0.84rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+  text-align: center;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+  border-color: var(--white);
+  box-shadow: 0 8px 22px rgba(209, 32, 47, 0.35);
+}
+
+.btn-red:hover {
+  transform: translateY(-2px);
+  background: #E12737;
+  box-shadow: 0 12px 28px rgba(209, 32, 47, 0.55);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--bg-black);
+  border-color: var(--white);
+  box-shadow: 0 8px 22px rgba(184, 152, 90, 0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  background: var(--gold-bright);
+}
+
+.btn-dark {
+  background: var(--bg-panel);
+  color: var(--white);
+  border-color: var(--gold);
+}
+
+.btn-dark:hover {
+  transform: translateY(-2px);
+  background: #333333;
+  border-color: var(--white);
+}
+
+.btn-sm {
+  padding: 0.58rem 1.12rem;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Slide Bumper Headings (01 à 07 — Exact PPTX Bumper + Bookman Old Style)
+   ========================================================================== */
+.slide-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.85rem;
+  flex-wrap: wrap;
+}
+
+.bumper-badge {
+  position: relative;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 3px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.bumper-badge::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  background: var(--red);
+}
+
+.bumper-badge::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--bg-bordeaux);
+}
+
+.bumper-badge span {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.bumper-deco {
+  border-radius: 50%;
+  background: var(--red);
+  border: 3px solid var(--white);
+  position: relative;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.bumper-deco::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: var(--red);
+}
+
+.bumper-deco::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: var(--bg-bordeaux);
+}
+
+.slide-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  margin: 0;
+  color: var(--white);
+}
+
+.slide-subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 68ch;
+}
+
+/* ==========================================================================
+   Diapo 1 Hero — Cadre d'Ampoules Casino, Halo Bordeaux, Bumpers & Batteurs
+   ========================================================================== */
+.hero-marquee {
+  background: var(--bg-main);
+  padding: 0.75rem 0 1.5rem;
+}
+
+.marquee-stage {
+  position: relative;
+  background: var(--bg-main);
+  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 3vw, 2.35rem) clamp(1.25rem, 3.5vw, 3rem) clamp(1.25rem, 2.2vw, 1.75rem);
+  overflow: hidden;
+  border: 1px solid rgba(184, 152, 90, 0.4);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
+}
+
+/* Rangées d'ampoules sur le pourtour (Fidèle à la Diapo 1) */
+.bulb-row {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bulb-row--top { top: 11px; }
+.bulb-row--bottom { bottom: 11px; }
+
+.bulb-col {
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bulb-col--left { left: 14px; }
+.bulb-col--right { right: 14px; }
+
+.bulb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(184, 152, 90, 0.7);
+}
+
+.bulb--white {
+  background: var(--white);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 720px) {
+  .bulb-col { display: none; }
+  .bulb:nth-child(even) { display: none; }
+}
+
+/* Double Halo Bordeaux Central (Exact Halo 75 & Halo central 76) */
+.hero-halo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 3;
+}
+
+.hero-halo::before {
+  content: "";
+  position: absolute;
+  top: -75px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 92vw);
+  height: min(560px, 92vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 14, 27, 0.72) 0 56%, rgba(124, 14, 27, 0.4) 57% 80%, transparent 81%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-ecam-corner {
+  position: absolute;
+  top: 1.9rem;
+  right: 2.2rem;
+  width: 82px;
+  z-index: 4;
+}
+
+@media (max-width: 768px) {
+  .hero-ecam-corner {
+    position: static;
+    width: 68px;
+    margin: 0 auto 0.85rem;
+  }
+}
+
+.hero-main-logo {
+  width: min(265px, 60vw);
+  margin: 0 auto 0.65rem;
+  filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.7));
+}
+
+.hero-kicker {
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 2.15rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin: 0.1rem 0 0.15rem;
+}
+
+.hero-year {
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  color: var(--gold);
+  margin: 0 0 0.85rem;
+}
+
+.hero-pitch {
+  max-width: 62ch;
+  margin: 0 auto 1.15rem;
+  color: var(--off-white);
+  font-size: clamp(0.96rem, 1.25vw, 1.05rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 4;
+}
+
+/* 4 Bumpers latéraux de la Diapo 1 */
+.hero-side-bumper {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-side-bumper--lg-l { left: 7%; top: 31%; width: 108px; height: 108px; }
+.hero-side-bumper--sm-l { left: 16%; top: 53%; width: 70px; height: 70px; }
+.hero-side-bumper--lg-r { right: 7%; top: 31%; width: 108px; height: 108px; }
+.hero-side-bumper--sm-r { right: 16%; top: 53%; width: 70px; height: 70px; }
+
+@media (max-width: 960px) {
+  .hero-side-bumper { display: none; }
+}
+
+/* Rails dorés + 2 Batteurs rouges + Bille (Bas de la Diapo 1) */
+.pinball-flippers-bar {
+  max-width: 960px;
+  margin: 0.5rem auto 0;
+  position: relative;
+  z-index: 3;
+}
+
+.pinball-flippers-bar svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   Bandeau des 5 Jetons Clés (Fidèle à l'affiche + style cranté des diapos)
+   ========================================================================== */
+.chips-strip {
+  background: #0B0B0B;
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 2.35rem 0;
+}
+
+.chips-5-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+}
+
+.chip-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+}
+
+/* Jeton de Casino exact des diapos (8 crans rectangulaires + anneau intérieur) */
+.casino-chip {
+  position: relative;
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform var(--transition);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.chip-stat:hover .casino-chip {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.casino-chip--red {
+  border: 2.5px solid var(--white);
+  background:
+    radial-gradient(circle, var(--red) 0 58%, transparent 59%),
+    repeating-conic-gradient(from -10deg, var(--red) 0deg 25deg, var(--white) 25deg 45deg);
+}
+
+.casino-chip--red::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.casino-chip--white {
+  border: 2.5px solid var(--red);
+  background:
+    radial-gradient(circle, var(--white) 0 58%, transparent 59%),
+    repeating-conic-gradient(from -10deg, var(--white) 0deg 25deg, var(--red) 25deg 45deg);
+}
+
+.casino-chip--white::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1.8px solid var(--red);
+  pointer-events: none;
+}
+
+.casino-chip--black {
+  border: 2.5px solid var(--white);
+  background:
+    radial-gradient(circle, var(--bg-black) 0 58%, transparent 59%),
+    repeating-conic-gradient(from -10deg, var(--bg-black) 0deg 25deg, var(--white) 25deg 45deg);
+}
+
+.casino-chip--black::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.casino-chip--gold {
+  border: 2.5px solid var(--bg-black);
+  background:
+    radial-gradient(circle, var(--gold) 0 58%, transparent 59%),
+    repeating-conic-gradient(from -10deg, var(--gold) 0deg 25deg, var(--bg-black) 25deg 45deg);
+}
+
+.casino-chip--gold::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1.8px solid var(--bg-black);
+  pointer-events: none;
+}
+
+.casino-chip__inner {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.12;
+  padding: 0 0.55rem;
+}
+
+.casino-chip--red .casino-chip__inner,
+.casino-chip--black .casino-chip__inner {
+  color: var(--white);
+}
+
+.casino-chip--white .casino-chip__inner,
+.casino-chip--gold .casino-chip__inner {
+  color: var(--bg-black);
+}
+
+.chip-label {
+  font-weight: 700;
+  color: var(--white);
+  font-size: 0.96rem;
+}
+
+.chip-sublabel {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: -0.45rem;
+}
+
+@media (max-width: 860px) {
+  .chips-5-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .chips-5-grid { grid-template-columns: repeat(2, 1fr); }
+  .chips-5-grid .chip-stat:last-child { grid-column: span 2; }
+}
+
+/* ==========================================================================
+   Diapo 2 — Table Bordeaux (#7C0E1B), Double Liseré & Grille Roulette 1–12
+   ========================================================================== */
+.bordeaux-table-box {
+  background: var(--bg-bordeaux);
+  border: 2px solid var(--white);
+  border-radius: var(--radius-lg);
+  padding: 0.55rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.bordeaux-table-inner {
+  border: 1.5px solid var(--gold);
+  border-radius: calc(var(--radius-lg) - 6px);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grands cercles de table en filigrane en haut à droite (Cercle tapis 101/102) */
+.bordeaux-table-inner::before,
+.bordeaux-table-inner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.26);
+  pointer-events: none;
+}
+
+.bordeaux-table-inner::before {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  right: -130px;
+}
+
+.bordeaux-table-inner::after {
+  width: 360px;
+  height: 360px;
+  top: -80px;
+  right: -50px;
+}
+
+.bordeaux-table-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-split {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .project-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.black-felt-panel {
+  background: rgba(0, 0, 0, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-md);
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.black-felt-panel p {
+  color: var(--off-white);
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+}
+
+.black-felt-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.project-photo-card {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--white);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
+.project-photo-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Grille 1..12 Rouge / Noir de la Diapo 2 */
+.roulette-12-strip {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border: 1.5px solid var(--white);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.roulette-cell {
+  border: 0;
+  border-right: 1px solid var(--white);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 0.9rem 0.25rem;
+  cursor: pointer;
+  transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+  text-align: center;
+}
+
+.roulette-cell:last-child {
+  border-right: 0;
+}
+
+.roulette-cell:nth-child(odd) {
+  background: var(--red);
+}
+
+.roulette-cell:nth-child(even) {
+  background: var(--bg-black);
+}
+
+.roulette-cell:hover,
+.roulette-cell.is-selected {
+  box-shadow: inset 0 0 0 2.5px var(--gold);
+  filter: brightness(1.15);
+}
+
+.roulette-detail-box {
+  margin-top: 1.15rem;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .roulette-12-strip {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .roulette-cell {
+    border-bottom: 1px solid var(--white);
+  }
+}
+
+/* ==========================================================================
+   Diapo 3 — Équipe : Photo Double Cadre Or/Blanc + Éventail des 4 Cartes
+   ========================================================================== */
+.team-slide-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .team-slide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.photo-gold-frame {
+  background: var(--white);
+  border: 3px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+}
+
+.photo-gold-frame img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--muted);
+}
+
+.playing-cards-fan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0.5rem;
+  min-height: 310px;
+}
+
+.fan-card {
+  position: relative;
+  width: 152px;
+  height: 224px;
+  background: var(--white);
+  border: 1.5px solid var(--muted);
+  border-radius: 12px;
+  box-shadow: -6px 12px 26px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem;
+  transition: transform var(--transition), z-index var(--transition);
+}
+
+.fan-card + .fan-card {
+  margin-left: -46px;
+}
+
+.fan-card--1 { transform: rotate(-18deg) translateY(20px); }
+.fan-card--2 { transform: rotate(-6deg) translateY(4px); }
+.fan-card--3 { transform: rotate(6deg) translateY(4px); }
+.fan-card--4 { transform: rotate(18deg) translateY(20px); }
+
+.fan-card:hover {
+  transform: translateY(-14px) scale(1.06) rotate(0deg);
+  z-index: 10;
+}
+
+.fan-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.05;
+}
+
+.fan-corner--tl { top: 8px; left: 10px; }
+.fan-corner--br { bottom: 8px; right: 10px; transform: rotate(180deg); }
+
+.fan-center {
+  font-size: 3.1rem;
+  line-height: 1;
+}
+
+.fan-joker-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--bg-black);
+  letter-spacing: 0.06em;
+  margin-top: 0.35rem;
+}
+
+.suit-red { color: var(--red); }
+.suit-black { color: var(--bg-black); }
+.suit-gold { color: var(--gold); }
+
+@media (max-width: 500px) {
+  .fan-card { width: 112px; height: 168px; }
+  .fan-card + .fan-card { margin-left: -34px; }
+  .fan-center { font-size: 2.2rem; }
+}
+
+/* ==========================================================================
+   Diapo 4 — Pistes d'amélioration (3 barres #272727 + Machine à Sous JACKPOT)
+   ========================================================================== */
+.pistes-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .pistes-layout { grid-template-columns: 1fr; }
+}
+
+.pistes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.piste-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  background: var(--bg-panel);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 1.15rem 1.5rem;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.piste-bar:hover {
+  transform: translateX(6px);
+  border-color: var(--gold);
+}
+
+.piste-bar .casino-chip {
+  flex: 0 0 78px;
+  width: 78px;
+  height: 78px;
+}
+
+.piste-bar .casino-chip::after {
+  inset: 12px;
+}
+
+.piste-bar p {
+  margin: 0;
+  color: var(--off-white);
+  font-size: 1.08rem;
+  font-style: italic;
+}
+
+.slot-machine-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slot-machine-svg {
+  width: min(350px, 100%);
+  height: auto;
+  filter: drop-shadow(0 20px 42px rgba(0, 0, 0, 0.65));
+}
+
+.slot-lever-btn {
+  cursor: pointer;
+  outline: none;
+}
+
+.slot-lever-btn:focus-visible circle {
+  stroke: var(--gold);
+  stroke-width: 4.5;
+}
+
+/* ==========================================================================
+   Diapo 5 — Proposition de partenariat (2 Panneaux + Billet € + Flèche + 4 Jetons)
+   ========================================================================== */
+.exchange-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grands jetons en filigrane aux coins (Jeton 225 et Jeton 235) */
+.exchange-bg-chip {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.exchange-bg-chip--bl {
+  bottom: -140px;
+  left: -140px;
+  border: 3px solid var(--white);
+  background: repeating-conic-gradient(from -10deg, var(--red) 0deg 25deg, var(--white) 25deg 45deg);
+}
+
+.exchange-bg-chip--tr {
+  top: -150px;
+  right: -130px;
+  border: 3px solid var(--white);
+  background: repeating-conic-gradient(from -10deg, var(--gold) 0deg 25deg, var(--white) 25deg 45deg);
+}
+
+.exchange-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .exchange-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.slide5-panel {
+  background: var(--bg-panel);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.5rem 1.75rem;
+  height: 100%;
+}
+
+.slide5-pill-title {
+  background: var(--red);
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  padding: 0.72rem 1.25rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.slide5-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.slide5-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  color: var(--off-white);
+  font-size: 0.98rem;
+  font-style: italic;
+}
+
+.gold-check {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 1.15rem;
+}
+
+.exchange-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 0.5rem;
+}
+
+/* ==========================================================================
+   Diapo 6 — Niveaux de partenariat (Piles horizontales 1, 2, 3, 4 Jetons)
+   ========================================================================== */
+.tiers-4-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1080px) {
+  .tiers-4-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .tiers-4-grid { grid-template-columns: 1fr; }
+}
+
+.tier-slide6 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chip-stack-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  height: 118px;
+}
+
+.chip-stack-row .casino-chip {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+}
+
+.chip-stack-row .casino-chip::after {
+  inset: 17px;
+}
+
+.chip-stack-row .casino-chip + .casino-chip {
+  margin-left: -82px;
+}
+
+.chip-joker-img {
+  width: 52px;
+  height: auto;
+  margin: auto;
+}
+
+.tier-box-slide6 {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 1.65rem 1.25rem 1.45rem;
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.tier-slide6:hover .tier-box-slide6 {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+}
+
+.tier-slide6--royal .tier-box-slide6 {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(184, 152, 90, 0.4);
+}
+
+.tier-box-slide6 h3 {
+  font-weight: 700;
+  font-size: 1.38rem;
+  margin: 0 0 1rem;
+  color: var(--white);
+}
+
+.tier-box-slide6 ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1 1 auto;
+}
+
+.tier-box-slide6 li {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.94rem;
+}
+
+.tier-box-slide6 li strong {
+  color: var(--white);
+  font-style: normal;
+}
+
+/* ==========================================================================
+   Diapo 7 — Roulette Vectorielle + Barres Réseaux Sociales (#272727 / #B8985A)
+   ========================================================================== */
+.socials-slide7-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .socials-slide7-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.roulette-wheel-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.roulette-wheel-svg {
+  width: min(410px, 100%);
+  height: auto;
+  filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.65));
+}
+
+.roulette-spinner {
+  transform-origin: 240px 240px;
+  animation: slowSpin 38s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.social-bars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.social-pill-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  background: var(--bg-panel);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem 0.55rem 0.6rem;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.social-pill-bar:hover {
+  transform: translateX(6px);
+  background: #303030;
+  border-color: var(--white);
+}
+
+.social-red-dot {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2.5px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem;
+}
+
+.social-red-dot img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.social-bar-label {
+  font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+  font-style: italic;
+  color: var(--off-white);
+  word-break: break-word;
+}
+
+.thanks-banner {
+  margin-top: 1.35rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+
+/* ==========================================================================
+   Generic Cards, CAO Showcase, Table, FAQ, Contact Form & Footer
+   ========================================================================== */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+@media (max-width: 920px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+.slide-card {
+  background: var(--bg-panel);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.slide-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.22rem;
+  margin: 0 0 0.6rem;
+  color: var(--white);
+}
+
+.slide-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cao-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .cao-layout { grid-template-columns: 1fr; }
+}
+
+.cao-frame {
+  background: var(--bg-panel);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.cao-frame img {
+  margin: 0 auto 0.9rem;
+  max-height: 410px;
+  width: auto;
+  border-radius: 6px;
+  border: 1.5px solid var(--white);
+}
+
+.ecam-box {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: var(--bg-panel);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+}
+
+.ecam-box img {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .ecam-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold);
+  background: var(--bg-panel);
+}
+
+.sponsor-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.sponsor-table th,
+.sponsor-table td {
+  padding: 0.95rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sponsor-table th:first-child,
+.sponsor-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+.sponsor-table thead th {
+  background: var(--bg-bordeaux);
+  color: var(--white);
+  font-family: var(--font-title);
+}
+
+.faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: var(--bg-panel);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1.05rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-icon {
+  color: var(--gold);
+  font-size: 1.35rem;
+  transition: transform var(--transition);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-panel {
+  padding: 0 1.25rem 1.1rem;
+  color: var(--muted);
+}
+
+.faq-panel[hidden] {
+  display: none;
+}
+
+/* Contact Form */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+
+.form-card {
+  background: var(--bg-panel);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
+
+.field-group {
+  margin-bottom: 1.1rem;
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
+  font-size: 0.96rem;
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.pack-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .pack-selector { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pack-pill {
+  position: relative;
+}
+
+.pack-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pack-pill label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.62rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: var(--bg-main);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  height: 100%;
+  transition: all var(--transition);
+}
+
+.pack-pill label strong {
+  color: var(--white);
+  font-size: 0.86rem;
+}
+
+.pack-pill input:checked + label {
+  background: var(--bg-bordeaux);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.dispatch-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-bordeaux);
+  border: 1.5px solid var(--white);
+}
+
+.dispatch-box[hidden] {
+  display: none;
+}
+
+.dispatch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+/* Footer */
+.site-footer {
+  background: #0A0A0A;
+  border-top: 2px solid var(--gold);
+  padding: 3rem 0 2rem;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+.footer-heading {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.8rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.floating-cta {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+}
+
+@media (max-width: 600px) {
+  .floating-cta {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.68rem 1.05rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .roulette-spinner { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
