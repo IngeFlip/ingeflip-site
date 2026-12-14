@@ -317,7 +317,7 @@
   }
 
   function sendCasinoLead(payload) {
-    return fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+    return fetch("https://formsubmit.co/ajax/2369d09ff240f6cf5f8fbe95c608681a", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
