@@ -60,6 +60,19 @@
     </div>
   </header>
 
+  <div class="promo-urgency-bar" role="region" aria-label="Offre de bienvenue Jackpot Sponsor">
+    <div class="container promo-urgency-inner">
+      <span class="promo-urgency-text">
+        <span aria-hidden="true">🎰</span>
+        <strong>OFFRE DE BIENVENUE :</strong> Tentez de gagner <strong>1 vidéo sponsorisée bonus</strong> (valable 48h) !
+      </span>
+      <div class="promo-urgency-actions">
+        <span class="promo-bar-countdown" data-promo-timer-inline>48h dès votre 1er lancer</span>
+        <a href="#casino-jackpot" class="btn btn-gold btn-sm">Tenter ma chance</a>
+      </div>
+    </div>
+  </div>
+
   <main id="main-content">
     <!-- DIAPO 1 : Cadre d'Ampoules + Halo Bordeaux + 4 Bumpers + Batteurs & Bille -->
     <section class="hero-marquee">
@@ -162,6 +175,169 @@
             <div class="casino-chip casino-chip--red"><span class="casino-chip__inner">70h</span></div>
             <span class="chip-label">De cours</span>
             <span class="chip-sublabel">+ travail en atelier</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JACKPOT SPONSOR 48H : Machine à sous Casino + Chrono (placé en haut de page) -->
+    <section id="casino-jackpot" class="section-pad surface-carbon casino-section" style="border-top:1px solid rgba(184,152,90,0.35);">
+      <div class="container">
+        <div class="casino-game-card">
+          <!-- Guirlande lumineuse haut -->
+          <div class="casino-bulb-row casino-bulb-row--top" aria-hidden="true">
+            <span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span>
+          </div>
+
+          <div class="casino-header-row">
+            <div class="slide-heading" style="margin-bottom:0;">
+              <div class="bumper-badge" aria-hidden="true"><span>777</span></div>
+              <div>
+                <h2 class="slide-title">Jackpot Sponsor : gagnez 1 vidéo bonus</h2>
+                <p class="slide-subtitle" style="margin-bottom:0;">Alignez 3 symboles identiques avant la fin du chrono pour débloquer 1 vidéo sponsorisée dédiée supplémentaire sur Instagram &amp; TikTok.</p>
+              </div>
+            </div>
+            <button id="casino-sound-btn" type="button" class="btn btn-dark btn-sm casino-sound-btn" aria-pressed="false">🔊 Sons activés</button>
+          </div>
+
+          <div class="casino-urgency-top">
+            <div class="casino-urgency-copy">
+              <span class="casino-badge">OFFRE DE BIENVENUE · 48H</span>
+              <p>Votre offre de bienvenue de <strong>48h</strong> démarre dès votre première connexion (après validation des cookies) ou dès votre premier lancer. Validez votre demande de partenariat avant la fin du chrono pour activer votre vidéo bonus.</p>
+            </div>
+            <div class="casino-countdown-grid" role="timer" aria-label="Temps restant pour l'offre de bienvenue 48h">
+              <div class="countdown-tile">
+                <span id="cd-days" class="countdown-value">02</span>
+                <span class="countdown-label">Jours</span>
+              </div>
+              <div class="countdown-tile">
+                <span id="cd-hours" class="countdown-value">00</span>
+                <span class="countdown-label">Heures</span>
+              </div>
+              <div class="countdown-tile">
+                <span id="cd-mins" class="countdown-value">00</span>
+                <span class="countdown-label">Min</span>
+              </div>
+              <div class="countdown-tile">
+                <span id="cd-secs" class="countdown-value">00</span>
+                <span class="countdown-label">Sec</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slot-machine-stage">
+            <div class="slot-machine-cabinet">
+              <div class="slot-marquee-strip">
+                <span>★ JACKPOT <strong>7·7·7</strong> ou <strong>🎬·🎬·🎬</strong> = <strong>+1 VIDÉO SPONSORISÉE OFFERTE</strong> ★</span>
+              </div>
+
+              <div class="slot-window-frame">
+                <span class="payline-arrow payline-arrow--left" aria-hidden="true">▶</span>
+                <span class="payline-arrow payline-arrow--right" aria-hidden="true">◀</span>
+                <div class="payline-line" aria-hidden="true"></div>
+
+                <div class="slot-reels-row" aria-label="Rouleaux de la machine à sous">
+                  <div id="casino-reel-1" class="casino-reel">
+                    <div class="reel-peek reel-peek--top" aria-hidden="true">♥</div>
+                    <div class="reel-center">
+                      <span class="reel-symbol" style="color:#D6BA82;">7</span>
+                      <span class="reel-caption">JACKPOT</span>
+                    </div>
+                    <div class="reel-peek reel-peek--bottom" aria-hidden="true">♦</div>
+                  </div>
+                  <div id="casino-reel-2" class="casino-reel">
+                    <div class="reel-peek reel-peek--top" aria-hidden="true">★</div>
+                    <div class="reel-center">
+                      <span class="reel-symbol" style="color:#D6BA82;">🎬</span>
+                      <span class="reel-caption">VIDÉO BONUS</span>
+                    </div>
+                    <div class="reel-peek reel-peek--bottom" aria-hidden="true">♣</div>
+                  </div>
+                  <div id="casino-reel-3" class="casino-reel">
+                    <div class="reel-peek reel-peek--top" aria-hidden="true">♦</div>
+                    <div class="reel-center">
+                      <span class="reel-symbol" style="color:#D6BA82;">7</span>
+                      <span class="reel-caption">JACKPOT</span>
+                    </div>
+                    <div class="reel-peek reel-peek--bottom" aria-hidden="true">♥</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="casino-confetti" class="casino-confetti-layer" aria-hidden="true"></div>
+
+              <div class="slot-controls-bar">
+                <div class="slot-tokens-group">
+                  <span id="casino-tokens-label" class="casino-tokens-pill">1 jeton gratuit offert</span>
+                  <span id="casino-attempts-meta" class="casino-attempts-meta">1 essai de base · +2 bonus déblocables</span>
+                </div>
+                <button id="casino-spin-btn" type="button" class="btn btn-red casino-spin-btn">Lancer la machine (1 jeton) 🎰</button>
+              </div>
+            </div>
+
+            <button id="casino-lever-btn" type="button" class="slot-lever-btn" aria-label="Tirer le levier de la machine à sous" title="Tirer le levier !">
+              <span class="lever-mount" aria-hidden="true"></span>
+              <span class="lever-arm" aria-hidden="true">
+                <span class="lever-shaft"></span>
+                <span class="lever-knob"></span>
+              </span>
+              <span class="lever-label">TIRER</span>
+            </button>
+          </div>
+
+          <div id="casino-result-box" class="casino-result-box" hidden aria-live="polite">
+            <h3 id="casino-result-title" class="casino-result-title"></h3>
+            <p id="casino-result-desc" class="casino-result-desc"></p>
+            <div id="casino-win-code-wrap" class="casino-win-code-row" hidden>
+              <span class="casino-code-label">Code gagnant : <strong id="casino-win-code" class="casino-win-code"></strong></span>
+              <button id="casino-copy-code-btn" type="button" class="btn btn-dark btn-sm">Copier le code</button>
+              <a id="casino-claim-btn" href="./contact.html?bonus=video" class="btn btn-gold btn-sm">Réclamer ma vidéo bonus →</a>
+            </div>
+            <p id="casino-result-timer-note" class="casino-result-timer-note" hidden>
+              Valable encore <strong class="text-gold" data-promo-timer-inline>01j 23h 59m 59s</strong> — réclamez-la avant la fin du chrono !
+            </p>
+          </div>
+
+          <div id="casino-unlock-deck" class="casino-unlock-deck">
+            <div id="unlock-email-card" class="unlock-card">
+              <div class="unlock-card-head">
+                <span class="unlock-tag">BONUS +1 LANCER</span>
+                <h3>🔥 +1 lancer avec votre email</h3>
+                <p>Saisissez votre adresse professionnelle : elle est transmise directement à notre équipe et vous débloquez un jeton bonus immédiat.</p>
+              </div>
+              <form id="casino-email-form" class="unlock-email-form">
+                <input id="casino-email-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">
+                <input id="casino-email-input" type="email" class="field-input unlock-email-input" required placeholder="votre@entreprise.fr" aria-label="Adresse email pour un lancer bonus">
+                <button id="casino-email-btn" type="submit" class="btn btn-gold btn-sm">+1 lancer</button>
+                <label class="unlock-consent">
+                  <input id="casino-email-consent" type="checkbox" required>
+                  <span>J'accepte de transmettre mon email à l'équipe Ingé'Flip (ECAM LaSalle) pour débloquer ce lancer et être recontacté au sujet du partenariat (<a href="./mentions-legales.html#rgpd" class="legal-inline-link">Politique de confidentialité</a>).</span>
+                </label>
+              </form>
+              <p id="casino-email-status" class="unlock-status" aria-live="polite"></p>
+            </div>
+
+            <div id="unlock-social-card" class="unlock-card">
+              <div class="unlock-card-head">
+                <span class="unlock-tag">BONUS +1 LANCER</span>
+                <h3>⚡ +1 lancer en nous suivant</h3>
+                <p>Abonnez-vous à notre compte Instagram ou TikTok pour gagner un essai bonus instantané sur la machine.</p>
+              </div>
+              <div class="unlock-social-actions">
+                <a id="casino-follow-ig" href="https://www.instagram.com/projet_ecam_flipper/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Suivre sur Instagram</a>
+                <a id="casino-follow-tt" href="https://www.tiktok.com/@ingflip7" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Suivre sur TikTok</a>
+              </div>
+              <p id="casino-social-status" class="unlock-status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <p class="casino-footnote">
+            Offre de bienvenue gratuite sans obligation · 1 essai offert + jusqu'à 2 lancers bonus · <a href="./mentions-legales.html#reglement" class="legal-inline-link">Règlement du jeu</a> · <a href="./mentions-legales.html#cookies" class="legal-inline-link">Politique cookies</a>.
+          </p>
+
+          <!-- Guirlande lumineuse bas -->
+          <div class="casino-bulb-row casino-bulb-row--bottom" aria-hidden="true">
+            <span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span><span class="cbulb cbulb--alt"></span><span class="cbulb"></span>
           </div>
         </div>
       </div>
@@ -469,7 +645,10 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026–2027 Ingé'Flip — ECAM LaSalle Reims.</span>
-        <span>Faites vos jeux, soutenez Ingé'Flip !</span>
+        <span class="footer-legal-links">
+          <a href="./mentions-legales.html">Mentions légales &amp; Confidentialité</a> ·
+          <button type="button" class="footer-cookie-btn" data-open-cookie-banner>Gérer mes cookies</button>
+        </span>
       </div>
     </div>
   </footer>
