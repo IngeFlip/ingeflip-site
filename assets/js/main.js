@@ -56,51 +56,7 @@
     });
   }
 
-  // 3. Levier Machine à Sous décorative sur projet.html (sécurisé contre doubles clics)
-  const slotBtn = document.getElementById("spin-slot-btn");
-  const reel3Text = document.getElementById("reel-3-text");
-  const slotStatus = document.getElementById("slot-status");
-  if (slotBtn && reel3Text) {
-    let spun = false;
-    let isProjetSpinning = false;
-    function activateProjetSlot() {
-      if (isProjetSpinning) return;
-      isProjetSpinning = true;
-      slotBtn.classList.add("is-pulled");
-      setTimeout(function () { slotBtn.classList.remove("is-pulled"); }, 260);
-
-      const glyphs = ["7", "★", "♦", "♥", "♣", "?"];
-      let step = 0;
-      const timer = setInterval(function () {
-        reel3Text.textContent = glyphs[step % glyphs.length];
-        step++;
-      }, 85);
-
-      setTimeout(function () {
-        clearInterval(timer);
-        spun = !spun;
-        if (spun) {
-          reel3Text.textContent = "7";
-          reel3Text.setAttribute("fill", "#D1202F");
-          if (slotStatus) slotStatus.textContent = "JACKPOT 7·7·7 ! Grâce à votre soutien, nos 3 pistes deviennent réalité.";
-        } else {
-          reel3Text.textContent = "?";
-          reel3Text.setAttribute("fill", "#B3B3B3");
-          if (slotStatus) slotStatus.textContent = "Cliquez sur la boule rouge du levier pour débloquer le 3e « 7 » !";
-        }
-        setTimeout(function () { isProjetSpinning = false; }, 180);
-      }, 680);
-    }
-    slotBtn.addEventListener("click", activateProjetSlot);
-    slotBtn.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        activateProjetSlot();
-      }
-    });
-  }
-
-  // 4. Accordéon FAQ
+  // 3. Accordéon FAQ
   document.querySelectorAll(".faq-trigger").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const expanded = btn.getAttribute("aria-expanded") === "true";
@@ -167,20 +123,23 @@
   const PROMO_DURATION_MS = 48 * 60 * 60 * 1000;
   const COOKIE_MAX_AGE_SEC = 30 * 24 * 60 * 60;
 
-  // Taux de drop configurés : base faible (12 %), réseaux (18 %), e-mail quasi garanti (97 %)
+  // Taux de drop configurés
   const DROP_RATE_BASE = 0.12;
   const DROP_RATE_SOCIAL = 0.18;
   const DROP_RATE_EMAIL = 0.97;
 
   const CASINO_SYMBOLS = [
     { icon: "7", caption: "JACKPOT" },
-    { icon: "🎬", caption: "VIDÉO BONUS" },
     { icon: "★", caption: "JOKER" },
+    { icon: "💎", caption: "DIAMANT" },
     { icon: "♥", caption: "ROI" },
     { icon: "♦", caption: "DAME" },
-    { icon: "♣", caption: "VALET" }
+    { icon: "♣", caption: "VALET" },
+    { icon: "♠", caption: "AS" },
+    { icon: "🍒", caption: "CERISE" },
+    { icon: "🔔", caption: "CLOCHE" }
   ];
-  const WINNING_TRIPLE_INDICES = [0, 1, 2]; // 7·7·7, 🎬·🎬·🎬 ou ★·★·★
+  const WINNING_TRIPLE_INDICES = [0, 1, 2]; // 7·7·7, ★·★·★ ou 💎·💎·💎
 
   const NUM_POCKETS = 32;
   const POCKET_DEG = 360 / NUM_POCKETS;
@@ -672,14 +631,320 @@
     });
   }
 
+  // Helpers partagés : Triple Roulette (3 rouleaux + bras mécanique interactif)
+  function createSlotMachineUnit(marqueeText, leverAriaLabel, leverTitle) {
+    const stage = document.createElement("div");
+    stage.className = "jackpot-stage";
+
+    const cabinet = document.createElement("div");
+    cabinet.className = "slot-machine-cabinet";
+    cabinet.setAttribute("role", "region");
+    cabinet.setAttribute("aria-label", marqueeText);
+
+    const marquee = document.createElement("div");
+    marquee.className = "slot-marquee-strip";
+    marquee.textContent = marqueeText;
+    cabinet.appendChild(marquee);
+
+    const windowFrame = document.createElement("div");
+    windowFrame.className = "slot-window-frame";
+
+    const payline = document.createElement("div");
+    payline.className = "payline-line";
+    payline.setAttribute("aria-hidden", "true");
+    const arrowLeft = document.createElement("div");
+    arrowLeft.className = "payline-arrow payline-arrow--left";
+    arrowLeft.setAttribute("aria-hidden", "true");
+    const arrowRight = document.createElement("div");
+    arrowRight.className = "payline-arrow payline-arrow--right";
+    arrowRight.setAttribute("aria-hidden", "true");
+    windowFrame.appendChild(payline);
+    windowFrame.appendChild(arrowLeft);
+    windowFrame.appendChild(arrowRight);
+
+    const reelsRow = document.createElement("div");
+    reelsRow.className = "slot-reels-row";
+
+    function createReelSlot(label) {
+      const el = document.createElement("div");
+      el.className = "casino-reel";
+      el.setAttribute("aria-label", label);
+      const topPeek = document.createElement("span");
+      topPeek.className = "reel-peek reel-peek--top";
+      topPeek.setAttribute("aria-hidden", "true");
+      const center = document.createElement("div");
+      center.className = "reel-center";
+      const symbol = document.createElement("span");
+      symbol.className = "reel-symbol";
+      const caption = document.createElement("span");
+      caption.className = "reel-caption";
+      center.appendChild(symbol);
+      center.appendChild(caption);
+      const botPeek = document.createElement("span");
+      botPeek.className = "reel-peek reel-peek--bottom";
+      botPeek.setAttribute("aria-hidden", "true");
+      el.appendChild(topPeek);
+      el.appendChild(center);
+      el.appendChild(botPeek);
+      reelsRow.appendChild(el);
+      return { el: el, topPeek: topPeek, symbol: symbol, caption: caption, botPeek: botPeek };
+    }
+
+    const reels = [
+      createReelSlot("Rouleau 1"),
+      createReelSlot("Rouleau 2"),
+      createReelSlot("Rouleau 3")
+    ];
+
+    windowFrame.appendChild(reelsRow);
+    cabinet.appendChild(windowFrame);
+
+    const leverBtn = document.createElement("button");
+    leverBtn.type = "button";
+    leverBtn.className = "jackpot-lever";
+    leverBtn.setAttribute("aria-label", leverAriaLabel);
+    leverBtn.title = leverTitle;
+    const leverTop = document.createElement("span");
+    leverTop.className = "lever-caption";
+    leverTop.textContent = "BRAS";
+    const leverTrack = document.createElement("span");
+    leverTrack.className = "lever-track";
+    const leverFill = document.createElement("span");
+    leverFill.className = "lever-track-fill";
+    const leverHandle = document.createElement("span");
+    leverHandle.className = "lever-handle";
+    leverTrack.appendChild(leverFill);
+    leverTrack.appendChild(leverHandle);
+    const leverBot = document.createElement("span");
+    leverBot.className = "lever-caption";
+    leverBot.textContent = "TIRER ↓";
+    leverBtn.appendChild(leverTop);
+    leverBtn.appendChild(leverTrack);
+    leverBtn.appendChild(leverBot);
+
+    stage.appendChild(cabinet);
+    stage.appendChild(leverBtn);
+
+    return { stage: stage, cabinet: cabinet, windowFrame: windowFrame, reels: reels, leverBtn: leverBtn };
+  }
+
+  function createLeverController(leverBtn, opts) {
+    let pull = 0;
+    let animId = null;
+    let dragActive = false;
+    let dragStartY = 0;
+    let maxMovedPx = 0;
+
+    function setPull(val) {
+      pull = Math.max(0, Math.min(1, val));
+      leverBtn.style.setProperty("--pull", pull.toFixed(3));
+    }
+
+    function animateTo(target, durationMs, onDone) {
+      cancelAnimationFrame(animId);
+      const startVal = pull;
+      const startTs = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - startTs) / durationMs);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setPull(startVal + (target - startVal) * eased);
+        if (t < 1) {
+          animId = requestAnimationFrame(tick);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      animId = requestAnimationFrame(tick);
+    }
+
+    function triggerPullAndSpin() {
+      if (opts.onBeforePull) opts.onBeforePull();
+      animateTo(1, 175, function () {
+        animateTo(0, 320);
+        if (opts.onTrigger) opts.onTrigger();
+      });
+    }
+
+    leverBtn.addEventListener("pointerdown", function (e) {
+      if (leverBtn.disabled || (opts.canPull && !opts.canPull())) return;
+      cancelAnimationFrame(animId);
+      dragActive = true;
+      dragStartY = e.clientY;
+      maxMovedPx = 0;
+      leverBtn.classList.add("is-dragging");
+      try { leverBtn.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    leverBtn.addEventListener("pointermove", function (e) {
+      if (!dragActive) return;
+      const dy = e.clientY - dragStartY;
+      maxMovedPx = Math.max(maxMovedPx, Math.abs(dy));
+      const trackTravel = Math.max(85, leverBtn.clientHeight - 64);
+      setPull(dy / trackTravel);
+    });
+
+    function releaseLever(e) {
+      if (!dragActive) return;
+      dragActive = false;
+      leverBtn.classList.remove("is-dragging");
+      try { leverBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      if (maxMovedPx < 10) {
+        triggerPullAndSpin();
+      } else if (pull >= 0.52) {
+        if (opts.onBeforePull) opts.onBeforePull();
+        animateTo(0, 320);
+        if (opts.onTrigger) opts.onTrigger();
+      } else {
+        animateTo(0, 260);
+      }
+    }
+
+    leverBtn.addEventListener("pointerup", releaseLever);
+    leverBtn.addEventListener("pointercancel", function () {
+      if (!dragActive) return;
+      dragActive = false;
+      leverBtn.classList.remove("is-dragging");
+      animateTo(0, 240);
+    });
+
+    return {
+      animateTo: animateTo,
+      triggerPullAndSpin: triggerPullAndSpin
+    };
+  }
+
+  // Machines Triple Roulette interactives sur projet.html (03 · Pistes d'amélioration)
+  function initInteractiveSlots() {
+    const hosts = document.querySelectorAll("[data-interactive-slot]");
+    if (!hosts.length) return;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    hosts.forEach(function (host) {
+      if (host.dataset.mounted === "1") return;
+      host.dataset.mounted = "1";
+
+      const unit = createSlotMachineUnit(
+        "★ JACKPOT · PISTES INGÉ'FLIP ★",
+        "Actionner le bras mécanique de la machine Jackpot",
+        "Tirer le bras mécanique"
+      );
+      host.appendChild(unit.stage);
+
+      let spinning = false;
+      let spinCount = 0;
+      const localIndices = [0, 0, 2]; // 7 · 7 · 💎 au repos
+      const intervals = [null, null, null];
+      const timeouts = [];
+
+      function updateLocalReels(indices, isWin) {
+        unit.reels.forEach(function (r, idx) {
+          r.el.classList.remove("is-spinning", "is-suspense", "is-locked");
+          r.el.classList.toggle("is-winner", Boolean(isWin));
+          renderSlotReel(r, indices[idx]);
+        });
+      }
+
+      updateLocalReels(localIndices, false);
+
+      function startSpin() {
+        if (spinning) return;
+        spinning = true;
+        unit.leverBtn.disabled = true;
+
+        for (let i = 0; i < intervals.length; i++) {
+          if (intervals[i]) {
+            clearInterval(intervals[i]);
+            intervals[i] = null;
+          }
+        }
+        while (timeouts.length) clearTimeout(timeouts.pop());
+
+        spinCount += 1;
+        let target;
+        let isWin = false;
+        let isNearMiss = false;
+
+        if (spinCount === 1 || Math.random() < 0.45) {
+          isWin = true;
+          const symIdx = spinCount === 1
+            ? 0
+            : WINNING_TRIPLE_INDICES[Math.floor(Math.random() * WINNING_TRIPLE_INDICES.length)];
+          target = [symIdx, symIdx, symIdx];
+        } else if (Math.random() < 0.55) {
+          isNearMiss = true;
+          const nmSym = Math.floor(Math.random() * 3);
+          const otherSym = (nmSym + 1 + Math.floor(Math.random() * (CASINO_SYMBOLS.length - 1))) % CASINO_SYMBOLS.length;
+          target = [nmSym, nmSym, otherSym];
+        } else {
+          const a = Math.floor(Math.random() * CASINO_SYMBOLS.length);
+          const b = (a + 1 + Math.floor(Math.random() * (CASINO_SYMBOLS.length - 1))) % CASINO_SYMBOLS.length;
+          const c = (b + 1 + Math.floor(Math.random() * (CASINO_SYMBOLS.length - 2))) % CASINO_SYMBOLS.length;
+          target = [a, b, c];
+        }
+
+        const delays = reducedMotion
+          ? [150, 260, 380]
+          : (isWin || isNearMiss ? [650, 1150, 1850] : [650, 1100, 1550]);
+
+        unit.reels.forEach(function (r, idx) {
+          r.el.classList.remove("is-locked", "is-winner", "is-suspense");
+          r.el.classList.add("is-spinning");
+          intervals[idx] = setInterval(function () {
+            localIndices[idx] = (localIndices[idx] + 1) % CASINO_SYMBOLS.length;
+            renderSlotReel(r, localIndices[idx]);
+          }, reducedMotion ? 85 : 58 + idx * 9);
+        });
+
+        unit.reels.forEach(function (r, idx) {
+          timeouts.push(setTimeout(function () {
+            if (intervals[idx]) {
+              clearInterval(intervals[idx]);
+              intervals[idx] = null;
+            }
+            localIndices[idx] = target[idx];
+            r.el.classList.remove("is-spinning", "is-suspense");
+            r.el.classList.add("is-locked");
+            renderSlotReel(r, target[idx]);
+            playPocketTick();
+
+            if (idx === 1 && target[0] === target[1]) {
+              unit.reels[2].el.classList.add("is-suspense");
+            }
+            if (idx === 2) {
+              if (isWin) {
+                unit.reels.forEach(function (item) { item.el.classList.add("is-winner"); });
+                playJackpotFanfare();
+              } else if (isNearMiss) {
+                playNearMiss();
+              }
+              spinning = false;
+              unit.leverBtn.disabled = false;
+            }
+          }, delays[idx]));
+        });
+      }
+
+      const leverCtrl = createLeverController(unit.leverBtn, {
+        canPull: function () { return !spinning; },
+        onBeforePull: function () { unit.leverBtn.disabled = true; },
+        onTrigger: startSpin
+      });
+
+      unit.windowFrame.addEventListener("click", function () {
+        if (spinning || unit.leverBtn.disabled) return;
+        leverCtrl.triggerPullAndSpin();
+      });
+    });
+  }
+
   // Construction du Pop-up AliExpress (Triple Roulette) + Bouton Flottant + Contrôles
   let ui = null;
   let gamePhase = "idle"; // "idle" | "pulling" | "spinning" | "settling" | "win" | "lose"
-  let reelIndices = [2, 2, 2];
+  let reelIndices = [1, 1, 1];
   let reelIntervals = [null, null, null];
   let reelTimeouts = [];
-  let leverPull = 0;
-  let leverAnimId = null;
+  let modalLeverCtrl = null;
   let videoAnimId = null;
   let emailNotice = "";
 
@@ -786,7 +1051,7 @@
     const h2 = document.createElement("h2");
     h2.textContent = "Tentez la Triple Roulette ★ JOKER : 1 Vidéo Sponsorisée Bonus à gagner !";
     const sub = document.createElement("p");
-    sub.textContent = "Tirez le bras mécanique ou cliquez sur lancer : alignez 3 symboles identiques (7·7·7, 🎬·🎬·🎬 ou ★·★·★) pour débloquer la vidéo bonus !";
+    sub.textContent = "Tirez le bras mécanique ou cliquez sur lancer : alignez 3 symboles identiques (7·7·7, ★·★·★ ou 💎·💎·💎) pour débloquer la vidéo bonus !";
     headline.appendChild(h2);
     headline.appendChild(sub);
     inner.appendChild(headline);
@@ -798,96 +1063,14 @@
     const stageCard = document.createElement("div");
     stageCard.className = "jackpot-stage-card";
 
-    const stage = document.createElement("div");
-    stage.className = "jackpot-stage";
-
-    const cabinet = document.createElement("div");
-    cabinet.className = "slot-machine-cabinet";
-    cabinet.setAttribute("role", "region");
-    cabinet.setAttribute("aria-label", "Machine Triple Roulette Jackpot Ingé'Flip");
-
-    const marquee = document.createElement("div");
-    marquee.className = "slot-marquee-strip";
-    marquee.textContent = "★ TRIPLE ROULETTE · VIDÉO BONUS 48H ★";
-    cabinet.appendChild(marquee);
-
-    const windowFrame = document.createElement("div");
-    windowFrame.className = "slot-window-frame";
-
-    const payline = document.createElement("div");
-    payline.className = "payline-line";
-    payline.setAttribute("aria-hidden", "true");
-    const arrowLeft = document.createElement("div");
-    arrowLeft.className = "payline-arrow payline-arrow--left";
-    arrowLeft.setAttribute("aria-hidden", "true");
-    const arrowRight = document.createElement("div");
-    arrowRight.className = "payline-arrow payline-arrow--right";
-    arrowRight.setAttribute("aria-hidden", "true");
-    windowFrame.appendChild(payline);
-    windowFrame.appendChild(arrowLeft);
-    windowFrame.appendChild(arrowRight);
-
-    const reelsRow = document.createElement("div");
-    reelsRow.className = "slot-reels-row";
-
-    function createReelSlot(label) {
-      const el = document.createElement("div");
-      el.className = "casino-reel";
-      el.setAttribute("aria-label", label);
-      const topPeek = document.createElement("span");
-      topPeek.className = "reel-peek reel-peek--top";
-      topPeek.setAttribute("aria-hidden", "true");
-      const center = document.createElement("div");
-      center.className = "reel-center";
-      const symbol = document.createElement("span");
-      symbol.className = "reel-symbol";
-      const caption = document.createElement("span");
-      caption.className = "reel-caption";
-      center.appendChild(symbol);
-      center.appendChild(caption);
-      const botPeek = document.createElement("span");
-      botPeek.className = "reel-peek reel-peek--bottom";
-      botPeek.setAttribute("aria-hidden", "true");
-      el.appendChild(topPeek);
-      el.appendChild(center);
-      el.appendChild(botPeek);
-      reelsRow.appendChild(el);
-      return { el: el, topPeek: topPeek, symbol: symbol, caption: caption, botPeek: botPeek };
-    }
-
-    const reel1 = createReelSlot("Rouleau 1");
-    const reel2 = createReelSlot("Rouleau 2");
-    const reel3 = createReelSlot("Rouleau 3");
-
-    windowFrame.appendChild(reelsRow);
-    cabinet.appendChild(windowFrame);
-
-    const leverBtn = document.createElement("button");
-    leverBtn.type = "button";
-    leverBtn.className = "jackpot-lever";
-    leverBtn.setAttribute("aria-label", "Tirer ou glisser le bras mécanique pour lancer la triple roulette");
-    leverBtn.title = "Cliquez ou glissez vers le bas pour lancer les rouleaux !";
-    const leverTop = document.createElement("span");
-    leverTop.className = "lever-caption";
-    leverTop.textContent = "BRAS";
-    const leverTrack = document.createElement("span");
-    leverTrack.className = "lever-track";
-    const leverFill = document.createElement("span");
-    leverFill.className = "lever-track-fill";
-    const leverHandle = document.createElement("span");
-    leverHandle.className = "lever-handle";
-    leverTrack.appendChild(leverFill);
-    leverTrack.appendChild(leverHandle);
-    const leverBot = document.createElement("span");
-    leverBot.className = "lever-caption";
-    leverBot.textContent = "TIRER ↓";
-    leverBtn.appendChild(leverTop);
-    leverBtn.appendChild(leverTrack);
-    leverBtn.appendChild(leverBot);
-
-    stage.appendChild(cabinet);
-    stage.appendChild(leverBtn);
-    stageCard.appendChild(stage);
+    const slotUnit = createSlotMachineUnit(
+      "★ TRIPLE ROULETTE · VIDÉO BONUS 48H ★",
+      "Tirer ou glisser le bras mécanique pour lancer la triple roulette",
+      "Cliquez ou glissez vers le bas pour lancer les rouleaux !"
+    );
+    const reels = slotUnit.reels;
+    const leverBtn = slotUnit.leverBtn;
+    stageCard.appendChild(slotUnit.stage);
 
     const stateRow = document.createElement("div");
     stateRow.className = "game-state-row";
@@ -1054,11 +1237,11 @@
     emailHead.className = "unlock-card-head";
     const emailTag = document.createElement("span");
     emailTag.className = "unlock-tag";
-    emailTag.textContent = "TIR BONUS QUASI GARANTI (97%)";
+    emailTag.textContent = "LANCER BONUS E-MAIL";
     const emailH3 = document.createElement("h3");
-    emailH3.textContent = "🔥 +1 tir bonus immédiat avec votre email";
+    emailH3.textContent = "🔥 +1 lancer bonus immédiat avec votre email";
     const emailP = document.createElement("p");
-    emailP.textContent = "Saisissez votre e-mail une seule fois : il est mis en cache pour la session et débloque instantanément un tir quasi garanti.";
+    emailP.textContent = "Saisissez votre e-mail une seule fois : il est mis en cache pour la session et débloque instantanément +1 lancer bonus.";
     emailHead.appendChild(emailTag);
     emailHead.appendChild(emailH3);
     emailHead.appendChild(emailP);
@@ -1076,7 +1259,7 @@
     emailInput.className = "field-input unlock-email-input";
     emailInput.required = true;
     emailInput.placeholder = "votre@entreprise.fr";
-    emailInput.setAttribute("aria-label", "Adresse email pour tir bonus quasi garanti");
+    emailInput.setAttribute("aria-label", "Adresse email pour un lancer bonus");
     const emailBtn = document.createElement("button");
     emailBtn.type = "submit";
     emailBtn.className = "btn btn-gold btn-sm";
@@ -1159,7 +1342,7 @@
 
     const foot = document.createElement("p");
     foot.className = "casino-footnote";
-    foot.appendChild(document.createTextNode("Jeu gratuit sans obligation · 3 symboles alignés (7, 🎬 ou ★) = Vidéo bonus · "));
+    foot.appendChild(document.createTextNode("Jeu gratuit sans obligation · 3 symboles identiques (7, ★ ou 💎) = Vidéo bonus · "));
     const regLink = document.createElement("a");
     regLink.href = "./mentions-legales.html#reglement";
     regLink.className = "legal-inline-link";
@@ -1179,7 +1362,7 @@
       closeBtn: closeBtn,
       soundBtn: soundBtn,
       confettiLayer: confettiLayer,
-      reels: [reel1, reel2, reel3],
+      reels: reels,
       leverBtn: leverBtn,
       statePill: statePill,
       tokensPill: tokensPill,
@@ -1222,7 +1405,7 @@
     };
 
     bindJackpotEvents(ui);
-    renderAllReels([2, 2, 2], false);
+    renderAllReels([1, 1, 1], false);
     return ui;
   }
 
@@ -1309,7 +1492,7 @@
       ui.resDesc.textContent = "Vous avez encore " + casinoState.spinsLeft + " lancer disponible — relancez les rouleaux !";
     } else if (bonusAvail) {
       ui.resTitle.textContent = wasNearMiss ? "🔥 2 symboles sur 3 ! Si près du ★ JOKER !" : "Votre lancer gratuit est utilisé";
-      ui.resDesc.textContent = "Entrez votre e-mail ci-dessous pour débloquer instantanément un lancer bonus quasi garanti (97 %) !";
+      ui.resDesc.textContent = "Entrez votre e-mail ci-dessous pour débloquer instantanément un lancer bonus !";
     } else {
       ui.resTitle.textContent = "Fin de partie sur cette session";
       ui.resDesc.textContent = "Nos catégories ★ Joker, Roi, Dame et Valet restent ouvertes pour soutenir Ingé'Flip.";
@@ -1327,7 +1510,7 @@
     } else if (rem.expired) {
       ui.tokensPill.textContent = "Offre expirée";
     } else if (casinoState.emailBoostReady && casinoState.spinsLeft > 0) {
-      ui.tokensPill.textContent = casinoState.spinsLeft + " tir BONUS (97% ★)";
+      ui.tokensPill.textContent = casinoState.spinsLeft + " lancer BONUS ★";
     } else if (casinoState.spinsLeft === 1) {
       ui.tokensPill.textContent = "1 jeton disponible";
     } else if (casinoState.spinsLeft > 1) {
@@ -1348,7 +1531,7 @@
       } else if (casinoState.spinsLeft <= 0) {
         ui.spinBtn.textContent = "Débloquez un lancer bonus ci-contre →";
       } else if (casinoState.emailBoostReady) {
-        ui.spinBtn.textContent = "Lancer le tir BONUS quasi garanti 🎰";
+        ui.spinBtn.textContent = "Lancer le tir BONUS 🎰";
       } else {
         ui.spinBtn.textContent = "Lancer la triple roulette (" + casinoState.spinsLeft + " jeton) 🎰";
       }
@@ -1373,7 +1556,7 @@
       ui.emailStatus.textContent =
         emailNotice ||
         (casinoState.spinsLeft > 0 && casinoState.emailBoostReady
-          ? "✓ E-mail enregistré en cache — Tir bonus quasi garanti disponible !"
+          ? "✓ E-mail enregistré en cache — Lancer bonus disponible !"
           : "✓ E-mail enregistré pour cette session (pas besoin de le ressaisir).");
     } else {
       ui.emailInput.disabled = false;
@@ -1531,29 +1714,6 @@
     }
   }
 
-  // Bras mécanique sans bug (animation --pull fluide, zéro tremblement/blocage)
-  function setLeverPull(val) {
-    leverPull = Math.max(0, Math.min(1, val));
-    if (ui) ui.leverBtn.style.setProperty("--pull", leverPull.toFixed(3));
-  }
-
-  function animateLeverTo(target, durationMs, onDone) {
-    cancelAnimationFrame(leverAnimId);
-    const startVal = leverPull;
-    const startTs = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - startTs) / durationMs);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setLeverPull(startVal + (target - startVal) * eased);
-      if (t < 1) {
-        leverAnimId = requestAnimationFrame(tick);
-      } else if (onDone) {
-        onDone();
-      }
-    }
-    leverAnimId = requestAnimationFrame(tick);
-  }
-
   // Logique complète de la Triple Roulette (3 rouleaux séquentiels + taux de drop)
   function launchSlotSpin() {
     if (!ui) return;
@@ -1573,7 +1733,7 @@
     setGamePhase("spinning");
     ui.spinBtn.textContent = "Rouleaux en rotation…";
 
-    // Calcul atomique du résultat selon les taux configurés (12% / 18% / 97%)
+    // Calcul atomique du résultat selon les taux configurés
     let winChance = DROP_RATE_BASE;
     if (casinoState.emailBoostReady) winChance = DROP_RATE_EMAIL;
     else if (casinoState.socialBonusUsed) winChance = DROP_RATE_SOCIAL;
@@ -1682,76 +1842,25 @@
       if (!casinoState.muted) playUnlockChime();
     });
 
+    modalLeverCtrl = createLeverController(u.leverBtn, {
+      canPull: function () {
+        const rem = getRemainingParts(casinoState.deadline);
+        if (gamePhase !== "idle" && gamePhase !== "win" && gamePhase !== "lose") return false;
+        return !rem.expired && !casinoState.won && casinoState.spinsLeft > 0;
+      },
+      onBeforePull: function () {
+        u.spinBtn.disabled = true;
+        u.leverBtn.disabled = true;
+        setGamePhase("pulling");
+      },
+      onTrigger: launchSlotSpin
+    });
+
     u.spinBtn.addEventListener("click", function () {
       if (u.spinBtn.disabled || (gamePhase !== "idle" && gamePhase !== "win" && gamePhase !== "lose")) return;
       const rem = getRemainingParts(casinoState.deadline);
       if (rem.expired || casinoState.won || casinoState.spinsLeft <= 0) return;
-      u.spinBtn.disabled = true;
-      u.leverBtn.disabled = true;
-      setGamePhase("pulling");
-      animateLeverTo(1, 180, function () {
-        animateLeverTo(0, 320);
-        launchSlotSpin();
-      });
-    });
-
-    // Bras mécanique interactif : glisser ou cliquer
-    let dragActive = false;
-    let dragStartY = 0;
-    let maxMovedPx = 0;
-
-    u.leverBtn.addEventListener("pointerdown", function (e) {
-      const rem = getRemainingParts(casinoState.deadline);
-      if (u.leverBtn.disabled || (gamePhase !== "idle" && gamePhase !== "win" && gamePhase !== "lose")) return;
-      if (rem.expired || casinoState.won || casinoState.spinsLeft <= 0) return;
-
-      cancelAnimationFrame(leverAnimId);
-      dragActive = true;
-      dragStartY = e.clientY;
-      maxMovedPx = 0;
-      u.leverBtn.classList.add("is-dragging");
-      try { u.leverBtn.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-
-    u.leverBtn.addEventListener("pointermove", function (e) {
-      if (!dragActive) return;
-      const dy = e.clientY - dragStartY;
-      maxMovedPx = Math.max(maxMovedPx, Math.abs(dy));
-      const trackTravel = Math.max(85, u.leverBtn.clientHeight - 64);
-      setLeverPull(dy / trackTravel);
-    });
-
-    function releaseLever(e) {
-      if (!dragActive) return;
-      dragActive = false;
-      u.leverBtn.classList.remove("is-dragging");
-      try { u.leverBtn.releasePointerCapture(e.pointerId); } catch (_) {}
-
-      if (maxMovedPx < 10) {
-        u.spinBtn.disabled = true;
-        u.leverBtn.disabled = true;
-        setGamePhase("pulling");
-        animateLeverTo(1, 175, function () {
-          animateLeverTo(0, 320);
-          launchSlotSpin();
-        });
-      } else if (leverPull >= 0.52) {
-        u.spinBtn.disabled = true;
-        u.leverBtn.disabled = true;
-        setGamePhase("pulling");
-        animateLeverTo(0, 320);
-        launchSlotSpin();
-      } else {
-        animateLeverTo(0, 260);
-      }
-    }
-
-    u.leverBtn.addEventListener("pointerup", releaseLever);
-    u.leverBtn.addEventListener("pointercancel", function () {
-      if (!dragActive) return;
-      dragActive = false;
-      u.leverBtn.classList.remove("is-dragging");
-      animateLeverTo(0, 240);
+      modalLeverCtrl.triggerPullAndSpin();
     });
 
     u.copyCodeBtn.addEventListener("click", function () {
@@ -1818,7 +1927,7 @@
         return;
       }
 
-      // Mise en cache, préchargement et attribution quasi instantanée du tir bonus
+      // Mise en cache, préchargement et attribution instantanée du lancer bonus
       setCachedEmail(emailVal);
       casinoState.emailBonusUsed = true;
       casinoState.emailBoostReady = true;
@@ -1826,7 +1935,7 @@
       startAndSaveCasinoState();
       preloadBonusAssets();
       playUnlockChime();
-      emailNotice = "✓ E-mail enregistré ! +1 tir bonus quasi garanti (97 %) prêt ci-contre 🎰";
+      emailNotice = "✓ E-mail enregistré ! +1 lancer bonus prêt ci-contre 🎰";
       updateJackpotUI();
       if (!u.spinBtn.disabled) u.spinBtn.focus();
 
@@ -1836,7 +1945,7 @@
         _template: "table",
         _captcha: "false",
         offre: "Offre de bienvenue 48h",
-        action: "Déblocage +1 tir bonus quasi garanti",
+        action: "Déblocage +1 lancer bonus",
         date: new Date().toLocaleString("fr-FR"),
         fin_chrono_48h: new Date(casinoState.deadline).toLocaleString("fr-FR")
       });
@@ -1861,7 +1970,7 @@
     updateSoundButton();
     updateAllTimers();
     if (casinoState.won && casinoState.code) {
-      const idx = typeof casinoState.winSymbolIndex === "number" ? casinoState.winSymbolIndex : 2;
+      const idx = typeof casinoState.winSymbolIndex === "number" ? casinoState.winSymbolIndex : 1;
       renderAllReels([idx, idx, idx], true);
       showWinUI(casinoState.code);
     } else if (casinoState.attemptsUsed > 0 && casinoState.spinsLeft === 0) {
@@ -1888,9 +1997,10 @@
     el.addEventListener("click", openJackpotModal);
   });
 
-  // Initialisation du bouton flottant, roulettes interactives & chrono global
+  // Initialisation du bouton flottant, roulettes & machines à sous interactives, et chrono global
   buildJackpotPopup();
   initInteractiveRoulettes();
+  initInteractiveSlots();
   updateAllTimers();
   setInterval(updateAllTimers, 1000);
 
@@ -1914,7 +2024,7 @@
       ui.emailInput.value = "";
       ui.emailStatus.textContent = "";
       ui.socialStatus.textContent = "";
-      renderAllReels([2, 2, 2], false);
+      renderAllReels([1, 1, 1], false);
       setGamePhase("idle");
       updateSoundButton();
     }
