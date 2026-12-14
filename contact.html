@@ -67,7 +67,7 @@
           <div class="form-card">
             <h2 style="font-family:var(--font-title); margin:0 0 0.45rem; font-size:1.55rem;">Proposition de partenariat</h2>
             <p class="text-muted" style="margin:0 0 1.25rem; font-size:0.95rem;">
-              Complétez ce formulaire rapide : votre message structuré s'ouvre en un clic dans votre messagerie (App Mail, Outlook Web, Gmail) ou peut être copié directement.
+              Complétez ce formulaire rapide : votre demande est envoyée directement à l'équipe en un clic (avec ouverture messagerie ou copie possible en secours).
             </p>
 
             <div id="selected-pack-banner" hidden style="padding:0.75rem 1rem; border-radius:10px; background:var(--bg-bordeaux); border:1.5px solid var(--gold); margin-bottom:1.15rem; font-size:0.92rem;">
@@ -80,6 +80,7 @@
             </div>
 
             <form id="sponsor-form">
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
               <div class="field-group">
                 <span class="field-label">Catégorie ou niveau de partenariat pressenti</span>
                 <div class="pack-selector">
@@ -145,16 +146,19 @@
                 <textarea class="field-textarea" id="message" name="message" rows="5" placeholder="Vos questions ou disponibilités pour un échange..."></textarea>
               </div>
 
-              <button type="submit" class="btn btn-red" style="width:100%;">
-                Préparer et envoyer ma proposition
+              <button id="sponsor-submit-btn" type="submit" class="btn btn-red" style="width:100%;">
+                Envoyer ma proposition en 1 clic
               </button>
+              <p class="form-rgpd-note">
+                En envoyant ce formulaire, vos coordonnées sont transmises à l'équipe Ingé'Flip pour répondre à votre demande de partenariat (<a href="./mentions-legales.html#rgpd" class="legal-inline-link">politique RGPD</a>).
+              </p>
             </form>
 
             <div id="dispatch-box" class="dispatch-box" hidden aria-live="polite">
-              <strong style="display:block; color:var(--gold); font-size:1.05rem; margin-bottom:0.35rem;">
+              <strong id="dispatch-title" style="display:block; color:var(--gold); font-size:1.05rem; margin-bottom:0.35rem;">
                 Message prêt à être envoyé à communication.ingeflip@outlook.fr !
               </strong>
-              <p style="margin:0; font-size:0.9rem; color:var(--off-white);">
+              <p id="dispatch-desc" style="margin:0; font-size:0.9rem; color:var(--off-white);">
                 Choisissez votre moyen d'envoi immédiat ci-dessous :
               </p>
               <div class="dispatch-actions">

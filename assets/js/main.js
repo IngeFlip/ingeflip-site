@@ -2254,16 +2254,24 @@
     }
 
     const dispatchBox = document.getElementById("dispatch-box");
+    const dispatchTitle = document.getElementById("dispatch-title");
+    const dispatchDesc = document.getElementById("dispatch-desc");
+    const submitBtn = document.getElementById("sponsor-submit-btn");
     const mailtoBtn = document.getElementById("open-mailto-btn");
     const outlookBtn = document.getElementById("open-outlook-btn");
     const gmailBtn = document.getElementById("open-gmail-btn");
     const copyPayloadBtn = document.getElementById("copy-payload-btn");
 
     let lastPayload = null;
+    let isSubmitting = false;
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (isSubmitting) return;
       if (!form.reportValidity()) return;
+
+      const honeyField = form.querySelector('input[name="_honey"]');
+      if (honeyField && honeyField.value.trim() !== "") return;
 
       lastPayload = buildEmailPayload();
       const encSubj = encodeURIComponent(lastPayload.subject);
@@ -2285,10 +2293,101 @@
           "&body=" + encBody;
       }
 
-      if (dispatchBox) {
-        dispatchBox.hidden = false;
-        dispatchBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const companyVal = document.getElementById("company").value.trim() || "Entreprise non précisée";
+      const contactVal = document.getElementById("contact-name").value.trim() || "Interlocuteur";
+      const emailVal = document.getElementById("email").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim() || "Non renseigné";
+      const supportVal = document.getElementById("support-type").value;
+      const packVal = PACK_LABELS[getSelectedPack()] || PACK_LABELS.joker;
+      const messageVal = document.getElementById("message").value.trim() || "Nous souhaitons convenir d'un échange avec l'équipe.";
+      const bonusNow = getActiveBonus();
+
+      isSubmitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-busy", "true");
+        submitBtn.textContent = "Envoi en cours...";
       }
+
+      fetch(FORMSUBMIT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: lastPayload.subject,
+          _replyto: emailVal,
+          _template: "table",
+          _captcha: "false",
+          Entreprise: companyVal,
+          Contact: contactVal,
+          Email: emailVal,
+          Telephone: phoneVal,
+          Formule: packVal,
+          Type_de_soutien: supportVal,
+          Bonus_Jackpot: bonusNow ? "Oui — Code " + bonusNow.code : "Non",
+          Message: messageVal,
+          Source: "Formulaire Partenariat (contact.html)"
+        })
+      })
+        .then(function (res) {
+          return res
+            .json()
+            .catch(function () { return null; })
+            .then(function (data) {
+              const failedFlag = data && (data.success === false || data.success === "false");
+              if (!res.ok || failedFlag) {
+                throw new Error("FormSubmit error");
+              }
+              return data;
+            });
+        })
+        .then(function () {
+          if (dispatchBox) {
+            dispatchBox.className = "dispatch-box dispatch-box--success";
+            dispatchBox.hidden = false;
+          }
+          if (dispatchTitle) {
+            dispatchTitle.textContent = "✓ Proposition envoyée directement à l'équipe Ingé'Flip !";
+          }
+          if (dispatchDesc) {
+            dispatchDesc.textContent =
+              "Merci ! Nous avons bien reçu votre demande et vous répondrons rapidement à " +
+              (emailVal || "votre adresse email") +
+              ". Vous pouvez aussi conserver ou renvoyer une copie via votre messagerie ci-dessous :";
+          }
+          form.reset();
+          if (submitBtn) {
+            submitBtn.textContent = "Envoyer une autre proposition";
+          }
+        })
+        .catch(function () {
+          if (dispatchBox) {
+            dispatchBox.className = "dispatch-box dispatch-box--error";
+            dispatchBox.hidden = false;
+          }
+          if (dispatchTitle) {
+            dispatchTitle.textContent = "Envoi direct indisponible — envoyez en 1 clic ci-dessous";
+          }
+          if (dispatchDesc) {
+            dispatchDesc.textContent =
+              "L'envoi automatique n'a pas pu aboutir (réseau ou pare-feu). Votre message est prêt : cliquez sur App Mail, Outlook Web, Gmail ou Copier ci-dessous :";
+          }
+          if (submitBtn) {
+            submitBtn.textContent = "Envoyer ma proposition en 1 clic";
+          }
+        })
+        .finally(function () {
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute("aria-busy");
+          }
+          if (dispatchBox) {
+            dispatchBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
     });
 
     if (copyPayloadBtn) {

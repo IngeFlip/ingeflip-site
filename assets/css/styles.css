@@ -1353,11 +1353,6 @@ textarea {
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
 }
 
-.tier-slide6--royal .tier-box-slide6 {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 1px rgba(184, 152, 90, 0.4);
-}
-
 .tier-box-slide6 h3 {
   font-weight: 700;
   font-size: 1.38rem;
@@ -1763,8 +1758,32 @@ textarea {
   border: 1.5px solid var(--white);
 }
 
+.dispatch-box--success {
+  background: linear-gradient(145deg, rgba(16, 68, 38, 0.92) 0%, rgba(18, 22, 19, 0.96) 100%);
+  border-color: var(--gold-bright);
+}
+
+.dispatch-box--error {
+  background: linear-gradient(145deg, rgba(124, 14, 27, 0.95) 0%, rgba(25, 14, 16, 0.96) 100%);
+  border-color: var(--red-light);
+}
+
 .dispatch-box[hidden] {
   display: none;
+}
+
+.form-rgpd-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+button[disabled],
+.btn[disabled] {
+  opacity: 0.68;
+  cursor: wait;
+  pointer-events: none;
 }
 
 .dispatch-actions {
